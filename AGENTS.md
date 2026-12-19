@@ -15,12 +15,6 @@ Astro static blog deployed to Cloudflare Pages.
 - Make scoped, logical commits; commit and push early and often.
 - Never force-push or rewrite shared history without approval.
 
-## Issues
-
-- Track work in GitHub Issues in `riffingonsoftware/blog`.
-- Do not create `.issues/` files.
-- Record blockers in the issue and close it when the work is complete.
-
 ## Implementation
 
 - Understand the full flow and callers before changing code.
