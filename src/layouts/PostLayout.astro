@@ -108,5 +108,5 @@ const jsonLd = {
       </div>
     </div>
   </div>
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}></script>
 </DefaultLayout>
