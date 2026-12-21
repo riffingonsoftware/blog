@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source not "../content/posts/drafts";
+@source not "../content/posts/**/_*.md";
+@source not "../../tests";
 
 @theme {
   --color-page: #0c1425;

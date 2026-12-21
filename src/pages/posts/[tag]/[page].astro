@@ -1,4 +1,5 @@
 ---
+import { PAGE_SIZE, tagSegment } from "../../../lib/slug";
 import type { GetStaticPaths } from "astro";
 import PostListingLayout from "../../../layouts/PostListingLayout.astro";
 import { getVisiblePosts } from "../../../lib/postFilters";
@@ -9,12 +10,11 @@ export const getStaticPaths = (async ({ paginate }) => {
 
   return [...tags].flatMap((tag) => {
     const taggedPosts = posts.filter((post) => post.data.tags.includes(tag));
-    return paginate(taggedPosts, { params: { tag }, pageSize: 10 });
+    return paginate(taggedPosts, { params: { tag: tagSegment(tag) }, props: { tag }, pageSize: PAGE_SIZE });
   });
 }) satisfies GetStaticPaths;
 
-const { page } = Astro.props;
-const params = Astro.params;
+const { page, tag } = Astro.props;
 ---
 
-<PostListingLayout page={page} tag={params.tag} title={`Posts tagged ${params.tag}`} />
+<PostListingLayout page={page} tag={tag} title={`Posts tagged ${tag}`} />

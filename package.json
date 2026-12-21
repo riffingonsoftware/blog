@@ -5,14 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "prettier --check . && playwright install chromium --only-shell && astro check && node scripts/generate-og.mjs && astro build && playwright test",
+    "build": "prettier --check . && playwright install chromium --only-shell && astro check && astro build && playwright test",
     "preview": "astro preview",
     "test:deploy": "playwright test",
     "astro": "astro",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "astro check",
-    "generate:og": "node scripts/generate-og.mjs"
+    "generate:og": "astro sync && node scripts/generate-og.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

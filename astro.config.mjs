@@ -2,6 +2,7 @@
 import { defineConfig, sharpImageService } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
+import { generateSocialImages } from "./scripts/generate-og.mjs";
 
 /** @type {URL} */
 let root;
@@ -12,11 +13,13 @@ let trailingSlash;
 export default defineConfig({
   site: "https://riffingonsoftware.com",
   trailingSlash: "always",
+  prerenderConflictBehavior: "error",
   image: {
     dangerouslyProcessSVG: true,
     service: sharpImageService({ png: { compressionLevel: 9, palette: true } }),
   },
   integrations: [
+    { name: "social-images", hooks: { "astro:build:start": generateSocialImages } },
     {
       name: "sitemap",
       hooks: {
